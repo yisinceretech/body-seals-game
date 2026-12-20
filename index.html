@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>人體白海豹部隊 Body SEALs — 四幕 16 跨頁互動教學遊戲</title>
+  <meta name="description" content="配合《人體白海豹部隊》四幕 16 跨頁分鏡打造的國小低中年級互動教學遊戲：認識免疫四步驟接力、四大戰備補給箱，並揭曉「真正的大老闆就是你」。" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230F2147' stroke='%23FACC15' stroke-width='4'/%3E%3Cpath d='M32 14v36M14 32h36' stroke='%23F97316' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <!-- PRELOAD_ASSETS_START -->
+  <link rel="preload" as="image" href="assets/slide2_body.webp" />
+  <link rel="preload" as="image" href="assets/slide3_hq.webp" />
+  <link rel="preload" as="image" href="assets/slide4_alarm.webp" />
+  <link rel="preload" as="image" href="assets/slide5_flow.webp" />
+  <link rel="preload" as="image" href="assets/scene_s6_dixi_slide.webp" />
+  <link rel="preload" as="image" href="assets/scene_s7_lymph_dock.webp" />
+  <link rel="preload" as="image" href="assets/scene_s8_drb_antibody.webp" />
+  <link rel="preload" as="image" href="assets/scene_s9_crisis_wave.webp" />
+  <link rel="preload" as="image" href="assets/scene_s10_airdrop_crates.webp" />
+  <link rel="preload" as="image" href="assets/scene_s11_powerup_quad.webp" />
+  <link rel="preload" as="image" href="assets/scene_s12_counterattack.webp" />
+  <link rel="preload" as="image" href="assets/scene_s13_highfive.webp" />
+  <link rel="preload" as="image" href="assets/scene_s15_bigboss_salute.webp" />
+  <link rel="preload" as="image" href="assets/food_guava.webp" />
+  <link rel="preload" as="image" href="assets/food_salmon.webp" />
+  <link rel="preload" as="image" href="assets/food_walnut.webp" />
+  <link rel="preload" as="image" href="assets/food_tofu.webp" />
+  <link rel="preload" as="image" href="assets/food_eggyolk.webp" />
+  <link rel="preload" as="image" href="assets/icon_plate.webp" />
+  <link rel="preload" as="image" href="assets/icon_water.webp" />
+  <link rel="preload" as="image" href="assets/icon_sleep.webp" />
+  <!-- PRELOAD_ASSETS_END -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 頂部教師控場工具列 -->
+  <header class="topbar" id="top-bar">
+    <button class="brand-btn" id="btn-home" type="button" title="回到繪本封面">
+      <img src="assets/badge_salute.webp" alt="巡邏兵泡泡敬禮" />
+      <span class="brand-title">
+        <strong>人體白海豹部隊</strong>
+        <span>Body SEALs 四幕 16 跨頁互動版</span>
+      </span>
+    </button>
+
+    <nav class="stage-stepper" id="stage-stepper" aria-label="四大幕自由切換">
+      <button class="step-pill" data-jump-stage="1" id="nav-stage-1" type="button">1 第一幕</button>
+      <button class="step-pill" data-jump-stage="2" id="nav-stage-2" type="button">2 第二幕</button>
+      <button class="step-pill" data-jump-stage="3" id="nav-stage-3" type="button">3 第三幕</button>
+      <button class="step-pill" data-jump-stage="4" id="nav-stage-4" type="button">4 第四幕</button>
+    </nav>
+
+    <div class="topbar-tools">
+      <div class="star-counter" id="star-counter" title="全班共同守護大老闆獲得的防禦星">
+        ⭐ <span id="star-count-val">0</span>
+      </div>
+      <button class="tool-btn" id="btn-toggle-teams" type="button" title="班級小隊加分板">🏆 分組</button>
+      <button class="tool-btn" id="btn-toggle-teacher" type="button" title="老師隱藏引導小抄與控場">📖 小抄</button>
+      <button class="tool-btn" id="btn-open-handbook" type="button" title="跨頁 16 部隊機密檔案：大老闆的日常補給手冊">📘 手冊</button>
+      <button class="tool-btn" id="btn-open-report" type="button" title="本節匿名學習評量報告與匯出">📊 報告</button>
+      <button class="tool-btn" id="btn-open-info" type="button" title="使用說明、108 課綱對應與資安聲明">ℹ️ 課綱說明</button>
+      <button class="tool-btn" id="btn-toggle-a11y" type="button" title="切換大字／高對比無障礙模式" aria-pressed="false">Aa</button>
+      <button class="tool-btn" id="btn-toggle-mute" type="button" title="音效與語音朗讀開關" aria-pressed="false">🔊</button>
+      <button class="tool-btn" id="btn-fullscreen" type="button" title="全螢幕切換">⛶</button>
+    </div>
+  </header>
+
+  <main class="app-main" id="app-main">
+    <!-- ==================== 封面畫面 ==================== -->
+    <section class="screen" id="screen-cover">
+      <div class="cover-hero">
+        <img class="cover-hero-img" src="assets/slide1_cover.webp" alt="海豹部隊繪本封面：從真實 Navy SEALs 到身體裡的神秘防禦隊伍" />
+        <div class="cover-scrim">
+          <div class="cover-copy">
+            <h1>歡迎加入「人體白海豹部隊」！</h1>
+            <p>探索身體微觀大世界，體驗泡泡、迪西、T 隊長與 B 博士的免疫情報接力與補給大作戰！</p>
+            <div class="cover-traits">
+              <span class="trait-chip">💪 勇氣</span>
+              <span class="trait-chip">🔍 仔細觀察</span>
+              <span class="trait-chip">🤝 互相合作</span>
+              <span class="trait-chip">📖 全四幕・16 跨頁完整收錄</span>
+            </div>
+          </div>
+          <button class="btn-primary" id="btn-start-adventure" type="button">🚀 開始全四幕任務！</button>
+        </div>
+      </div>
+
+      <div class="mode-switch-bar" id="mode-switch-bar">
+        <div class="mode-switch-group" role="group" aria-label="教學情境模式切換">
+          <span class="mode-switch-label">教學模式：</span>
+          <button class="mode-pill active" id="btn-mode-classroom" data-learning-mode="classroom" type="button" aria-pressed="true">🖥️ 課堂大螢幕共學</button>
+          <button class="mode-pill" id="btn-mode-tablet" data-learning-mode="tablet" type="button" aria-pressed="false">📱 平板自主學習（語音朗讀輔助）</button>
+        </div>
+        <div class="compliance-badge-row">
+          <span class="compliance-pill">v2.0.0 四幕完整版</span>
+          <span class="compliance-pill">108 課綱・健體／生活</span>
+          <span class="compliance-pill">100% 離線零外連</span>
+        </div>
+      </div>
+
+      <div class="cover-quick-grid">
+        <button class="quick-stage-card" data-jump-stage="1" id="quick-stage-1" type="button">
+          <img src="assets/avatar_bubble.webp" alt="巡邏兵泡泡" />
+          <div>
+            <strong>第一幕・身體的秘密</strong>
+            <span>跨頁 1–4：顯微探索・四海豹・危機警報</span>
+          </div>
+        </button>
+        <button class="quick-stage-card" data-jump-stage="2" id="quick-stage-2" type="button">
+          <img src="assets/avatar_recon.webp" alt="迪西" />
+          <div>
+            <strong>第二幕・情報接力戰</strong>
+            <span>跨頁 5–9：泡泡→迪西→T隊長→B博士</span>
+          </div>
+        </button>
+        <button class="quick-stage-card" data-jump-stage="3" id="quick-stage-3" type="button">
+          <img src="assets/avatar_t.webp" alt="T 隊長" />
+          <div>
+            <strong>第三幕・神祕空投反攻</strong>
+            <span>跨頁 10–13：四大補給箱・全員升級反攻</span>
+          </div>
+        </button>
+        <button class="quick-stage-card" data-jump-stage="4" id="quick-stage-4" type="button">
+          <img src="assets/avatar_y.webp" alt="B 博士" />
+          <div>
+            <strong>第四幕・真正的大老闆</strong>
+            <span>跨頁 14–16：揭曉大老闆・排序・機密手冊</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 過場故事頁 ==================== -->
+    <section class="screen hidden" id="screen-story">
+      <div class="story-beat-card">
+        <img class="story-beat-img" id="story-bg-img" src="assets/slide2_body.webp" alt="繪本故事場景" />
+        <div class="story-dialogue-bar">
+          <img class="story-avatar" id="story-avatar-img" src="assets/avatar_bubble.webp" alt="海豹隊員" />
+          <div class="story-text-box">
+            <div class="speaker-tts-row">
+              <span class="story-speaker" id="story-speaker-name">巡邏兵泡泡</span>
+              <button class="tts-btn" id="btn-tts-story" type="button" title="離線語音朗讀本段故事台詞">🗣️ 朗讀</button>
+            </div>
+            <p id="story-dialogue-text" aria-live="polite"></p>
+          </div>
+          <button class="btn-primary" id="btn-story-continue" type="button">開始任務！</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第一幕：秘密，藏在身體裡（跨頁 1–4） ==================== -->
+    <section class="screen hidden" id="screen-stage-1">
+      <div class="stage-header">
+        <div class="stage-title-group">
+          <span class="stage-badge">第一幕</span>
+          <div>
+            <h2>秘密，藏在身體裡（跨頁 2–4）</h2>
+            <p class="stage-subtitle" id="act1-subtitle">點擊畫面偵測點解開身體秘密，認識四位白海豹隊員！</p>
+          </div>
+        </div>
+        <div class="explore-progress-pill" id="stage1-progress">已發現：0 / 6 個秘密</div>
+      </div>
+
+      <div class="substep-ribbon cols-3" id="act1-ribbon" aria-label="第一幕章節切換">
+        <button class="battle-step-chip active" data-act1-step="1" id="act1-chip-1" type="button">① 跨頁 2・顯微鏡大探索</button>
+        <button class="battle-step-chip" data-act1-step="2" id="act1-chip-2" type="button">② 跨頁 3・秘密部隊現身</button>
+        <button class="battle-step-chip" data-act1-step="3" id="act1-chip-3" type="button">③ 跨頁 4・危機入侵警報</button>
+      </div>
+
+      <!-- 第一幕子步驟 1：跨頁 2 顯微探索 -->
+      <div id="act1-sub-1">
+        <div class="explore-board" id="explore-board">
+          <img src="assets/slide2_body.webp" alt="身體大世界跨頁插圖" />
+          <div id="explore-overlays"></div>
+        </div>
+
+        <div class="stage-footer-bar">
+          <button class="btn-secondary" id="btn-stage1-reset" type="button">↺ 重新隱藏標籤</button>
+          <button class="btn-success hidden" id="btn-stage1-next" type="button">🎉 全數解鎖！前往跨頁 3：秘密部隊報到 ➔</button>
+        </div>
+      </div>
+
+      <!-- 第一幕子步驟 2：跨頁 3 四海豹點擊報到 -->
+      <div class="hidden" id="act1-sub-2">
+        <div class="crew-layout">
+          <div class="crew-board" id="crew-board">
+            <img src="assets/slide3_hq.webp" alt="跨頁 3 秘密部隊藍色指揮基地：泡泡、B 博士、T 隊長、迪西" />
+            <div id="crew-overlays"></div>
+          </div>
+
+          <div class="crew-detail-panel" id="crew-detail-card">
+            <div class="crew-detail-head">
+              <img id="crew-detail-avatar" src="assets/avatar_bubble.webp" alt="白海豹隊員頭像" />
+              <div>
+                <div class="speaker-tts-row">
+                  <span class="story-speaker" id="crew-detail-name">點擊圖片中的四隻白海豹！</span>
+                  <button class="tts-btn" id="btn-tts-crew" type="button" title="朗讀隊員介紹">🗣️ 朗讀</button>
+                </div>
+                <span class="crew-duty-pill" id="crew-detail-duty">專長任務與專屬台詞</span>
+              </div>
+            </div>
+            <p class="crew-detail-line" id="crew-detail-line">歡迎來到人體白海豹秘密指揮基地！請點擊左邊圖中的每一位白海豹（泡泡、B 博士、T 隊長、迪西），聽聽他們在等大老闆送什麼好料吧！</p>
+            <p class="crew-detail-desc" id="crew-detail-desc">已點名報到：0 / 4 位隊員</p>
+            <div class="crew-roster-pills" id="crew-roster-pills"></div>
+            <button class="btn-success hidden" id="btn-crew-to-alarm" type="button">🚨 咦？迪西說雷達上有奇怪動靜！查看跨頁 4 ➔</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第一幕子步驟 3：跨頁 4 危機入侵 -->
+      <div class="hidden" id="act1-sub-3">
+        <div class="theater-card alarm-theater">
+          <div class="theater-visual">
+            <img src="assets/slide4_alarm.webp" alt="跨頁 4 危機入侵：壞菌登陸，T 隊長下令攔截，泡泡準備出擊" />
+            <div class="alarm-siren-badge">⚠️ 基地入侵警報發動！</div>
+          </div>
+          <div class="theater-dialogue-panel">
+            <div class="dialogue-feed" id="alarm-dialogue-feed"></div>
+            <div class="stage-footer-bar" style="margin-top: 12px;">
+              <button class="btn-primary" id="btn-alarm-advance" type="button">🔊 播放下一句現場通話</button>
+              <button class="btn-success hidden" id="btn-act1-to-2" type="button">⚡ 巡邏兵泡泡——出擊！進入第二幕 ➔</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第二幕：情報接力，免疫大合作（跨頁 5–9） ==================== -->
+    <section class="screen hidden" id="screen-stage-2">
+      <div class="stage-header">
+        <div class="stage-title-group">
+          <span class="stage-badge">第二幕</span>
+          <div>
+            <h2>情報接力，免疫大合作（跨頁 5–9）</h2>
+            <p class="stage-subtitle" id="act2-subtitle">跟著四位主角完成「前線防禦 → 蒐集線索 → 辨識指揮 → 專屬抗體」，迎戰危機！</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="substep-ribbon cols-5" id="act2-ribbon" aria-label="第二幕四步驟接力切換">
+        <button class="battle-step-chip active" data-act2-step="1" id="act2-chip-1" type="button">① 步驟 1・泡泡</button>
+        <button class="battle-step-chip" data-act2-step="2" id="act2-chip-2" type="button">② 步驟 2・迪西</button>
+        <button class="battle-step-chip" data-act2-step="3" id="act2-chip-3" type="button">③ 步驟 3・T 隊長</button>
+        <button class="battle-step-chip" data-act2-step="4" id="act2-chip-4" type="button">④ 步驟 4・B 博士</button>
+        <button class="battle-step-chip" data-act2-step="5" id="act2-chip-5" type="button">⑤ 跨頁 9・危機逆轉</button>
+      </div>
+
+      <!-- 第二幕 步驟 1：巡邏兵泡泡 5 步驟作戰 -->
+      <div id="act2-sub-1">
+        <div class="battle-steps-ribbon" id="battle-steps-ribbon" aria-label="泡泡戰術細節切換">
+          <button class="battle-step-chip active" data-bstep="1" id="bstep-chip-1" type="button">1 泡泡衝鋒</button>
+          <button class="battle-step-chip" data-bstep="2" id="bstep-chip-2" type="button">2 軟木塞定身</button>
+          <button class="battle-step-chip" data-bstep="3" id="bstep-chip-3" type="button">3 一口吞下</button>
+          <button class="battle-step-chip" data-bstep="4" id="bstep-chip-4" type="button">4 呼吸爆破</button>
+          <button class="battle-step-chip" data-bstep="5" id="bstep-chip-5" type="button">5 飽嗝交棒</button>
+        </div>
+
+        <!-- 泡泡 1：衝鋒 -->
+        <div class="battle-panel-card" id="battle-step-1">
+          <div class="battle-panel-visual">
+            <img class="main-panel" src="assets/step1_charge.webp" alt="泡泡衝鋒！擋下壞菌！" />
+          </div>
+          <div class="battle-control-bar">
+            <div class="battle-line-text">
+              <h3>① 泡泡衝鋒！擋下壞菌！</h3>
+              <p>「前線交給我！巡邏兵泡泡——出擊！」（全班一起大喊口令吧！）</p>
+            </div>
+            <button class="btn-primary" id="btn-battle-charge" type="button">⚡ 巡邏兵泡泡——出擊！</button>
+          </div>
+        </div>
+
+        <!-- 泡泡 2：軟木塞射擊場 -->
+        <div class="hidden" id="battle-step-2">
+          <div class="cork-arena" id="cork-arena">
+            <img class="cork-arena-bg" src="assets/bg_vessel.webp" alt="血管戰場背景" />
+            <div class="arena-hud">
+              <div class="arena-pill" id="cork-arena-counter">🎯 點擊壞菌發射軟木塞！已定住：0 / 7</div>
+              <div class="arena-pill" style="border-color: var(--cyan);">啵！啵！定住壞菌！</div>
+            </div>
+            <div class="bubble-shooter-wrap" id="bubble-shooter-wrap">
+              <img src="assets/sprite_bubble_shooter.webp" alt="手持軟木塞暈眩槍的泡泡" />
+            </div>
+            <div id="arena-germs-layer"></div>
+            <div id="arena-fx-layer"></div>
+          </div>
+          <div class="stage-footer-bar">
+            <button class="btn-success hidden" id="btn-step2-to-3" type="button">🌀 壞菌全體暈倒！下一步：一口吞下 ➔</button>
+          </div>
+        </div>
+
+        <!-- 泡泡 3：吞噬 -->
+        <div class="gulp-layout hidden" id="battle-step-3">
+          <div class="battle-panel-card">
+            <div class="battle-panel-visual">
+              <img class="main-panel" src="assets/step3_gulp.webp" alt="一口吞下！啊嗚咕嚕！" />
+            </div>
+            <div class="battle-control-bar">
+              <div class="battle-line-text">
+                <h3>③ 一口吞下！「啊嗚——咕嚕！」</h3>
+                <p id="gulp-dialogue">「抓到了！通通進到我的肚子裡吧——啊嗚、咕嚕！」</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="gulp-tray">
+            <div>
+              <h3 style="margin: 0 0 6px; font-size: 21px; color: var(--navy);">點擊頭暈壞菌，通通吞進肚子裡！</h3>
+              <p style="margin: 0; font-size: 16px; color: var(--muted); font-weight: 700;" id="gulp-counter-text">剩餘 7 隻頭暈壞菌在外面！</p>
+            </div>
+            <div class="gulp-germs-grid" id="gulp-germs-grid"></div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <button class="btn-primary" id="btn-gulp-all" type="button">👄 全班大喊：「啊嗚——咕嚕！」一口全吞！</button>
+              <button class="btn-success hidden" id="btn-step3-to-4" type="button">🛡️ 全吞進肚子了！準備拍肚皮呼吸爆破 ➔</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 泡泡 4：呼吸爆破（含維 C 護盾反差救援） -->
+        <div class="burst-layout hidden" id="battle-step-4">
+          <div class="battle-panel-card" id="burst-visual-card">
+            <div class="battle-panel-visual">
+              <img class="main-panel" src="assets/step4_burst.webp" alt="呼吸爆破！啟動維生素 C 防爆護盾！" />
+              <div class="burst-visual-overlay hidden" id="burst-visual-overlay"></div>
+            </div>
+            <div class="battle-control-bar">
+              <div class="battle-line-text">
+                <h3>④ 拍肚皮呼吸爆破！啟動淨化！</h3>
+                <p id="burst-story-line">「還好大老闆平常都有好好吃蔬菜和水果，我肚子裡早就存滿亮橘色維生素 C 防爆護盾了！」</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="burst-controls-card" id="burst-controls-card">
+            <div class="shield-status-pill ready" id="burst-shield-pill">
+              <span id="burst-shield-status">🛡️ 維生素 C 防爆護盾：100%（準備就緒！）</span>
+            </div>
+
+            <div class="breath-meter-box">
+              <div style="display: flex; justify-content: space-between; font-weight: 900; font-size: 17px; color: var(--navy);">
+                <span>💨 全班呼吸爆破集氣</span>
+                <span id="breath-pct-text">0%</span>
+              </div>
+              <div class="breath-meter-track">
+                <div class="breath-meter-fill" id="breath-meter-fill"></div>
+              </div>
+            </div>
+
+            <div style="background: #eff6ff; padding: 12px; border-radius: 14px; border: 2px solid #93c5fd;">
+              <div class="mic-row">
+                <button class="btn-secondary" id="btn-toggle-mic" type="button" style="min-height: 44px; padding: 8px 14px; font-size: 15px;">🎙️ 開啟麥克風喊「呼！」</button>
+                <div class="mic-level-bar" title="即時音量條">
+                  <div class="mic-level-fill" id="mic-level-fill"></div>
+                </div>
+                <label style="font-size: 13px; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 4px;">
+                  靈敏度
+                  <input id="mic-sensitivity" type="range" min="10" max="65" value="28" style="width: 74px;" />
+                </label>
+              </div>
+              <p id="mic-status-msg" aria-live="polite" style="margin: 6px 0 0; font-size: 13px; font-weight: 700; color: #1e40af;">可讓全班一起對著麥克風深吸一口氣大喊「呼——！」（無麥克風可直接按住大按鈕或空白鍵）</p>
+            </div>
+
+            <button class="breath-hold-btn" id="btn-breath-charge" type="button">
+              ✋ 按住不放（或連點／空白鍵）拍肚皮集氣！
+            </button>
+
+            <div class="tummy-ache-box hidden" id="tummy-ache-box">
+              <h4>💥 哎呀！泡泡肚子好痛啊！</h4>
+              <p style="margin: 0; font-size: 15px; font-weight: 700;" id="tummy-ache-msg">
+                大老闆今天沒吃夠蔬菜水果，肚子裡沒有「亮橘色維生素 C 防爆護盾」！快點選下方蔬果緊急空投救援！
+              </p>
+              <div class="emergency-produce-row" id="emergency-produce-row"></div>
+              <button class="btn-success hidden" id="btn-retry-burst" type="button" style="width: 100%; margin-top: 10px; min-height: 52px; font-size: 18px;">
+                🛡️ 護盾充飽了！再來一次呼吸爆破！
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 泡泡 5：飽嗝吐出線索交棒 -->
+        <div class="battle-panel-card burp-stage hidden" id="battle-step-5">
+          <div class="battle-panel-visual">
+            <img class="main-panel" src="assets/step5_burp.webp" alt="嗝～任務完成！星星泡泡裡飄出敵人外殼碎片！" />
+            <div class="floating-stars" aria-hidden="true">
+              <span class="float-star" style="left: 20%; bottom: 18%; animation-delay: 0s;">⭐</span>
+              <span class="float-star" style="left: 48%; bottom: 26%; animation-delay: 0.4s;">✨</span>
+              <span class="float-star" style="left: 72%; bottom: 22%; animation-delay: 0.8s;">👾</span>
+              <span class="float-star" style="left: 84%; bottom: 32%; animation-delay: 1.2s;">🫧</span>
+            </div>
+          </div>
+          <div class="battle-control-bar">
+            <div class="battle-line-text">
+              <h3>⑤ 嗝～任務完成！吐出情報星星泡泡！</h3>
+              <p>「壞蛋分解光光，我的肚子一點也沒受傷！……哇，後面還有好多壞蛋！迪西，接棒！敵人線索就在星星泡泡裡！」</p>
+            </div>
+            <button class="btn-success" id="btn-bubble-to-dixi" type="button">🟣 交棒給迪西：滑壘接線索！ ➔</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第二幕 步驟 2：迪西滑壘蒐集線索（跨頁 6） -->
+      <div class="hidden" id="act2-sub-2">
+        <div class="act2-split-layout">
+          <div class="scene-showcase-card">
+            <img src="assets/scene_s6_dixi_slide.webp" alt="跨頁 6 迪西使出冰上肚皮滑壘接住病菌外殼碎片泡泡" />
+            <div class="scene-caption-bar">
+              <div class="speaker-tts-row">
+                <span class="story-speaker" style="background: #6d28d9;">步驟 2・迪西（樹突細胞）</span>
+                <button class="tts-btn" id="btn-tts-dixi" type="button">🗣️ 朗讀</button>
+              </div>
+              <p id="dixi-story-line">泡泡吐出帶著「病菌外殼碎片」的星星泡泡！幫迪西抓住時機使出招牌「冰上肚皮滑壘」空手接殺！</p>
+            </div>
+          </div>
+
+          <div class="interactive-console-card">
+            <div class="console-step-box" id="dixi-phase-slide">
+              <h4>1️⃣ 戰場交棒：冰上肚皮滑壘接殺！</h4>
+              <p class="console-hint">看到紫色碎片星星泡泡滑進金色接殺區時，趕快按下「滑壘接殺」（或空白鍵）！</p>
+              <div class="slide-track-arena" id="dixi-slide-arena">
+                <div class="slide-catch-zone">接殺區</div>
+                <div class="drifting-bubble" id="dixi-fragment-bubble" aria-label="病菌外殼碎片星星泡泡">
+                  <span>👾</span>
+                </div>
+                <div class="dixi-glider" id="dixi-glider">🦭</div>
+              </div>
+              <button class="btn-primary" id="btn-dixi-slide" type="button" style="width: 100%; margin-top: 10px;">🛷 冰上肚皮滑壘接殺！（Blank / Tap）</button>
+              <div class="feedback-banner hidden" id="dixi-slide-feedback" aria-live="polite"></div>
+            </div>
+
+            <div class="console-step-box hidden" id="dixi-phase-chip">
+              <h4>2️⃣ 抗原拼圖 ✕ 冷靜辨識晶片掃描</h4>
+              <p class="console-hint">已把碎片「啪！」拍進展示盤！請啟動平常存好的「維生素 D ＋ Omega-3」冷靜辨識晶片掃描！</p>
+              <div class="chip-scan-strip">
+                <div class="puzzle-tray-pill">🧩 敵人特徵拼圖已就位</div>
+                <div class="calm-chip-pill" id="dixi-chip-status">🟩 冷靜辨識晶片：待命掃描中…</div>
+              </div>
+              <button class="btn-primary" id="btn-dixi-chip" type="button" style="width: 100%;">🔬 啟動冷靜辨識晶片掃描！</button>
+            </div>
+
+            <div class="console-step-box hidden" id="dixi-phase-bump">
+              <h4>3️⃣ 確認紅燈！雙鰭互擊（Flipper Bump）接力！</h4>
+              <p class="console-hint">「冷靜晶片掃描完成！確認入侵者紅燈！」快和泡泡擊鰭，沿著淋巴通道全速衝向司令部！</p>
+              <button class="btn-success" id="btn-dixi-bump" type="button" style="width: 100%;">🤝 雙鰭互擊！情報送去給 T 隊長！ ➔</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第二幕 步驟 3：T 隊長淋巴結對接指揮（跨頁 7） -->
+      <div class="hidden" id="act2-sub-3">
+        <div class="act2-split-layout">
+          <div class="scene-showcase-card">
+            <img src="assets/scene_s7_lymph_dock.webp" alt="跨頁 7 T 隊長在淋巴結指揮部與迪西進行免疫突觸對接" />
+            <div class="scene-caption-bar">
+              <div class="speaker-tts-row">
+                <span class="story-speaker" style="background: #1d4ed8;">步驟 3・T 隊長（輔助型 T 細胞）</span>
+                <button class="tts-btn" id="btn-tts-captaint" type="button">🗣️ 朗讀</button>
+              </div>
+              <p id="captaint-story-line">「冷靜又講求精準的 T 隊長，必須完成兩道安全訊號確認無誤才會下令！」</p>
+            </div>
+          </div>
+
+          <div class="interactive-console-card">
+            <div class="console-step-box" id="t-phase-1">
+              <h4>訊號 ①：實體物理對接（免疫突觸）</h4>
+              <p class="console-hint" id="t-dock-question">請選出能與迪西「紫色抗原拼圖」精準卡榫的專屬感應鎖槽：</p>
+              <div class="quiz-options" id="t-dock-options"></div>
+              <div class="feedback-banner hidden" id="t-dock-feedback" aria-live="polite"></div>
+            </div>
+
+            <div class="console-step-box hidden" id="t-phase-2">
+              <h4>訊號 ②：雙重安全認證紅章</h4>
+              <p class="console-hint">形狀完全吻合！現在迪西要交出「冷靜辨識晶片紅燈授權」，避免誤傷自己人！</p>
+              <div class="stamp-stage-box">
+                <div class="holo-suspect-card">
+                  <span>👾 目標：紫色刺刺怪</span>
+                  <div class="red-stamp-mark hidden" id="t-red-stamp">確認：非自己人！</div>
+                </div>
+                <button class="btn-primary" id="btn-t-stamp" type="button" style="width: 100%; margin-top: 10px;">🛑 蓋下認證章：「確認：非自己人！」</button>
+              </div>
+            </div>
+
+            <div class="console-step-box hidden" id="t-phase-3">
+              <h4>訊號 ③：金色「鋅徽章」閃耀活化指揮！</h4>
+              <p class="console-hint">雙重認證完成！點亮 T 隊長胸前代表礦物質「鋅」的金色徽章，呼叫 B 博士製造抗體！</p>
+              <div class="zinc-badge-beacon" id="t-zinc-beacon">🎖️ 金色鋅徽章</div>
+              <button class="btn-success" id="btn-t-activate-b" type="button" style="width: 100%;">📡 全員活化！呼叫 B 博士兵工廠！ ➔</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第二幕 步驟 4：B 博士專屬抗體發射（跨頁 8） -->
+      <div class="hidden" id="act2-sub-4">
+        <div class="act2-split-layout">
+          <div class="scene-showcase-card">
+            <img src="assets/scene_s8_drb_antibody.webp" alt="跨頁 8 B 博士變身漿細胞發射 Y 字抗體精準貼標籤" />
+            <div class="scene-caption-bar">
+              <div class="speaker-tts-row">
+                <span class="story-speaker" style="background: #059669;">步驟 4・B 博士（B 細胞 → 漿細胞）</span>
+                <button class="tts-btn" id="btn-tts-drb" type="button">🗣️ 朗讀</button>
+              </div>
+              <p id="drb-story-line">收到 T 隊長作戰指令！點擊啟動「漿細胞變身兵工廠」，發射 Y 字形抗體鎖住壞菌、貼上追蹤標籤！</p>
+            </div>
+          </div>
+
+          <div class="interactive-console-card">
+            <div class="console-step-box" id="drb-transform-box">
+              <h4>🔬 B 博士變身模式</h4>
+              <p class="console-hint">小科普：B 細胞收到活化訊號後，會變身（分化）成專精生產大量抗體的<strong>「漿細胞」</strong>喔！</p>
+              <button class="btn-primary" id="btn-drb-transform" type="button" style="width: 100%;">🥽 戴上發光護目鏡・啟動漿細胞兵工廠！</button>
+            </div>
+
+            <div class="hidden" id="drb-sniper-box">
+              <div class="arena-hud" style="position: static; margin-bottom: 8px;">
+                <div class="arena-pill" id="drb-counter" style="font-size: 15px;">🎯 點擊壞菌發射 Y 抗體標籤：0 / 4</div>
+              </div>
+              <div class="drb-arena" id="drb-arena"></div>
+              <button class="btn-success hidden" id="btn-b-to-crisis" type="button" style="width: 100%; margin-top: 12px;">⚠️ 咦？遠處怎麼傳來轟隆聲……查看跨頁 9！ ➔</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第二幕 步驟 5：跨頁 9 情勢逆轉危機 -->
+      <div class="hidden" id="act2-sub-5">
+        <div class="theater-card crisis-theater">
+          <div class="theater-visual">
+            <img src="assets/scene_s9_crisis_wave.webp" alt="跨頁 9 情勢逆轉：大批壞菌海嘯湧來，四海豹咬牙堅守前線" />
+            <div class="crisis-siren-badge">🌪️ 情勢逆轉！敵人越來越多了！</div>
+          </div>
+          <div class="theater-dialogue-panel">
+            <div class="speaker-tts-row">
+              <span class="story-speaker" style="background: #b91c1c;">危機時刻・全隊告急</span>
+              <button class="tts-btn" id="btn-tts-crisis" type="button">🗣️ 朗讀危機對話</button>
+            </div>
+            <div class="dialogue-feed" id="crisis-dialogue-feed"></div>
+            <div class="stage-footer-bar" style="margin-top: 14px;">
+              <button class="btn-primary" id="btn-act2-to-3" type="button">🪂 呼叫神祕大老闆！迎接第三幕戰備空投！ ➔</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第三幕：神祕空投，補給降落！（跨頁 10–13） ==================== -->
+    <section class="screen hidden" id="screen-stage-3">
+      <div class="stage-header">
+        <div class="stage-title-group">
+          <span class="stage-badge">第三幕</span>
+          <div>
+            <h2>神祕空投與合擊大反攻（跨頁 10–13）</h2>
+            <p class="stage-subtitle" id="act3-subtitle">點名原型食物拆開橘／藍／綠／金四大戰備補給箱，啟動全員滿血合擊！</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="substep-ribbon cols-4" id="act3-ribbon" aria-label="第三幕四景切換">
+        <button class="battle-step-chip active" data-act3-step="1" id="act3-chip-1" type="button">① 跨頁 10・拆補給箱</button>
+        <button class="battle-step-chip" data-act3-step="2" id="act3-chip-2" type="button">② 跨頁 11・全員升級</button>
+        <button class="battle-step-chip" data-act3-step="3" id="act3-chip-3" type="button">③ 跨頁 12・大反攻</button>
+        <button class="battle-step-chip" data-act3-step="4" id="act3-chip-4" type="button">④ 跨頁 13・告一段落</button>
+      </div>
+
+      <!-- 第三幕 子步驟 1：跨頁 10 拆開四大補給箱 -->
+      <div id="act3-sub-1">
+        <div class="airdrop-banner">
+          <img class="airdrop-banner-img" src="assets/scene_s10_airdrop_crates.webp" alt="跨頁 10 神祕補給飛機空投四個彩色戰備補給箱" />
+          <div class="crates-grid" id="crates-grid"></div>
+        </div>
+
+        <div class="hq-reaction-strip" id="act3-reaction-strip" style="margin-top: 12px;">
+          <img id="act3-reaction-avatar" src="assets/avatar_t.webp" alt="海豹隊員" />
+          <div style="flex: 1;">
+            <div class="speaker-tts-row" style="margin-bottom: 2px;">
+              <strong id="act3-reaction-speaker">T 隊長</strong>
+              <button class="tts-btn" id="btn-tts-act3" type="button" title="離線語音朗讀補給說明">🗣️ 朗讀</button>
+            </div>
+            <p id="act3-reaction-text" aria-live="polite">轟隆——四大發光補給箱降落！請點選下方正確的原型食物幫箱子「拆箱」（小心別誤拿高糖油炸零食喔）！</p>
+          </div>
+          <button class="btn-secondary" id="btn-act3-crates-reset" type="button" style="min-height: 44px; padding: 8px 14px; font-size: 15px;">↺ 重新拆箱</button>
+        </div>
+
+        <div class="food-grid" id="act3-food-grid" style="margin-top: 12px;"></div>
+
+        <div class="stage-footer-bar">
+          <button class="btn-success hidden" id="btn-crates-to-powerup" type="button">🌟 四大補給箱全數拆箱！查看跨頁 11 全員升級 ➔</button>
+        </div>
+      </div>
+
+      <!-- 第三幕 子步驟 2：跨頁 11 全員滿血升級（四格並列） -->
+      <div class="hidden" id="act3-sub-2">
+        <div class="powerup-layout">
+          <div class="scene-showcase-card">
+            <img src="assets/scene_s11_powerup_quad.webp" alt="跨頁 11 四格並列：泡泡、迪西、T 隊長、B 博士全員滿血升級" />
+          </div>
+          <div class="powerup-cards-row" id="powerup-quad-grid"></div>
+          <div class="stage-footer-bar">
+            <button class="btn-primary" id="btn-powerup-all" type="button">⚡ 一鍵全員滿血發光！</button>
+            <button class="btn-success hidden" id="btn-powerup-to-combo" type="button">🚀 裝備到位！發動跨頁 12 四步合擊大反攻 ➔</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第三幕 子步驟 3：跨頁 12 四步合擊大反攻 -->
+      <div class="hidden" id="act3-sub-3">
+        <div class="counterattack-shell" id="counterattack-shell">
+          <div class="counterattack-visual" id="counterattack-visual">
+            <img src="assets/scene_s12_counterattack.webp" alt="跨頁 12 四步合擊大反攻全跨頁視覺高潮：壞菌舉白旗投降" />
+            <div class="combo-fx-banner hidden" id="combo-fx-banner"></div>
+            <button class="clean-view-btn hidden" id="btn-toggle-clean-s12" type="button">🔍 切換純淨大圖欣賞</button>
+          </div>
+          <div class="combo-controls-box" id="combo-controls-box">
+            <div class="combo-header-row">
+              <div>
+                <h3 style="margin: 0; color: var(--navy); font-size: 21px;">💥 四步合擊大反攻！請依序發動 ① → ② → ③ → ④！</h3>
+                <p id="combo-status-line" style="margin: 4px 0 0; color: var(--muted); font-weight: 700;">全班齊力依序按下四位英雄的必殺技，逼退入侵壞菌大軍！</p>
+              </div>
+              <button class="btn-success hidden" id="btn-combo-to-calm" type="button">🕊️ 壞菌全數投降！進入跨頁 13 ➔</button>
+            </div>
+            <div class="combo-buttons-grid" id="combo-buttons-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第三幕 子步驟 4：跨頁 13 任務告一段落 -->
+      <div class="hidden" id="act3-sub-4">
+        <div class="theater-card calm-theater">
+          <div class="theater-visual">
+            <img src="assets/scene_s13_highfive.webp" alt="跨頁 13 四隻白海豹在平靜的藍色基地擦擦汗互相擊掌慶祝" />
+            <div class="calm-badge">✨ 基地恢復柔和藍光・危機解除！</div>
+          </div>
+          <div class="theater-dialogue-panel">
+            <div class="dialogue-feed" id="calm-dialogue-feed"></div>
+            <div class="calm-foundation-note">
+              💡 「身體裡的免疫系統，每天都在進行各種複雜的工作。平常的營養、休息與其他健康習慣，則是支持身體正常運作的重要基礎。」
+            </div>
+            <div class="stage-footer-bar" style="margin-top: 12px;">
+              <button class="btn-primary" id="btn-squad-highfive" type="button">🙌 四位白海豹互相擊掌：「合作最重要！」</button>
+              <button class="btn-success hidden" id="btn-act3-to-4" type="button">🤫 揭曉真正的大老闆是誰！➔ 第四幕</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第四幕：終極機密・排序・5 題測驗・勳章＆手冊（跨頁 14–16） ==================== -->
+    <section class="screen hidden" id="screen-stage-4">
+      <div class="stage-header">
+        <div class="stage-title-group">
+          <span class="stage-badge">第四幕</span>
+          <div>
+            <h2>真正的大老闆與日常手冊（跨頁 14–16）</h2>
+            <p class="stage-subtitle" id="stage4-subtitle">猜猜看誰是神祕大老闆？完成最後複習就能領取認證勳章與機密補給手冊！</p>
+          </div>
+        </div>
+        <button class="btn-secondary hidden" id="btn-order-reset" type="button">↺ 清空重排</button>
+      </div>
+
+      <div class="substep-ribbon cols-4" id="act4-ribbon" aria-label="第四幕收尾切換">
+        <button class="battle-step-chip active" data-act4-step="reveal" id="act4-chip-reveal" type="button">① 跨頁 14–15・大老闆揭曉</button>
+        <button class="battle-step-chip" data-act4-step="order" id="act4-chip-order" type="button">② 四步驟接力排序</button>
+        <button class="battle-step-chip" data-act4-step="quiz" id="act4-chip-quiz" type="button">③ 5 題全書快問快答</button>
+        <button class="battle-step-chip" data-act4-step="finale" id="act4-chip-finale" type="button">④ 勳章與機密手冊</button>
+      </div>
+
+      <!-- 第四幕 Part A：跨頁 14 彩蛋懸疑 → 跨頁 15 大老闆敬禮揭曉＆三大指令 -->
+      <div id="stage4-reveal-section">
+        <div class="reveal-teaser-card" id="reveal-teaser-card">
+          <div class="reveal-teaser-clues">
+            <img src="assets/icon_plate.webp" alt="均衡餐盤線索" />
+            <img src="assets/icon_water.webp" alt="水壺線索" />
+            <img src="assets/icon_sleep.webp" alt="月亮枕頭線索" />
+          </div>
+          <h3>🔍 跨頁 14｜到底這位最厲害的「神祕大老闆」是誰呢？</h3>
+          <p>「好險！多虧那位每天幫我們送營養補給的神祕大老闆！」四隻白海豹看著這三個小線索，一起轉頭問大家：<strong>「小朋友，你們猜猜看——大老闆到底是誰呢？」</strong></p>
+          <button class="btn-primary" id="btn-reveal-bigboss" type="button">🥁 揭曉謎底：大老闆就是……！</button>
+        </div>
+
+        <div class="reveal-grand-card hidden" id="reveal-grand-card">
+          <div class="reveal-visual-top">
+            <img src="assets/scene_s15_bigboss_salute.webp" alt="跨頁 15 四隻白海豹面向螢幕敬禮：神祕大老闆就是你！" />
+          </div>
+          <div class="reveal-body">
+            <div class="speaker-tts-row">
+              <span class="stage-badge">🫡 敬禮！真正的大老闆就是『你』！</span>
+              <button class="tts-btn" id="btn-tts-reveal" type="button">🗣️ 朗讀大老闆秘密</button>
+            </div>
+            <h3>沒錯！神祕大老闆就是——每天照顧自己身體的「你」！</h3>
+            <p class="reveal-speech" id="reveal-speech-text"></p>
+            <h4 style="margin: 14px 0 8px; color: var(--navy); font-size: 18px;">✨ 點亮大老闆三大超級指令（請逐一點開看秘密）：</h4>
+            <div class="directives-grid" id="directives-grid"></div>
+            <div class="stage-footer-bar">
+              <button class="btn-success hidden" id="btn-reveal-to-order" type="button">🧠 我是大老闆！挑戰四步驟接力排序 ➔</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第四幕 Part B：免疫四步驟接力排序 -->
+      <div class="hidden" id="stage4-order-section">
+        <div class="order-slots-grid cols-4" id="order-slots-grid"></div>
+        <div class="order-tray-grid cols-4" id="order-tray-grid"></div>
+        <div class="stage-footer-bar">
+          <div id="order-feedback" class="feedback-banner hidden" style="margin-top: 0;" aria-live="polite"></div>
+          <button class="btn-primary" id="btn-check-order" type="button">✅ 確認免疫四步驟順序！</button>
+          <button class="btn-success hidden" id="btn-order-to-quiz" type="button">🧠 順序全對！挑戰 5 題全書快問快答 ➔</button>
+        </div>
+      </div>
+
+      <!-- 第四幕 Part C：5 題全書快問快答 -->
+      <div class="quiz-review-card hidden" id="stage4-quiz-section">
+        <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
+          <img id="s4-quiz-avatar" src="assets/avatar_recon.webp" alt="發問隊員" style="width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--orange); object-fit: cover;" />
+          <div>
+            <div class="speaker-tts-row">
+              <span class="story-speaker" id="s4-quiz-speaker">迪西</span>
+              <button class="tts-btn" id="btn-tts-stage4" type="button" title="離線語音朗讀題目">🗣️ 朗讀</button>
+            </div>
+            <p id="s4-quiz-progress" style="margin: 2px 0 0; font-size: 14px; font-weight: 800; color: var(--muted);">全書總複習第 1 / 5 題</p>
+          </div>
+        </div>
+        <h3 id="s4-quiz-question" style="margin: 0 0 14px; font-size: 22px; color: var(--navy); line-height: 1.4;"></h3>
+        <div class="quiz-options" id="s4-quiz-options"></div>
+        <div class="feedback-banner hidden" id="s4-quiz-feedback" aria-live="polite"></div>
+        <div style="display: flex; justify-content: flex-end; margin-top: 14px;">
+          <button class="btn-primary hidden" id="btn-s4-quiz-next" type="button">下一題 ➔</button>
+        </div>
+      </div>
+
+      <!-- 第四幕 Part D：大老闆認證勳章＆跨頁 16 機密手冊入口 -->
+      <div class="medal-finale-card hidden" id="stage4-finale-section">
+        <div class="finale-confetti" id="finale-confetti" aria-hidden="true"></div>
+        <div class="medal-avatar-ring">
+          <img src="assets/badge_salute.webp" alt="海豹部隊勳章" />
+        </div>
+        <span class="stage-badge" style="font-size: 17px;">🏅 Body SEALs 官方認證「身體大老闆」</span>
+        <h2 style="margin: 10px 0 6px; font-size: clamp(26px, 3vw, 34px); color: var(--navy);">恭喜全班完成《人體白海豹部隊》全四幕任務！</h2>
+        <p style="margin: 0; font-size: 18px; font-weight: 700; color: var(--muted);">你們展現了勇氣、仔細觀察與互相合作——今天記得吃得豐富多樣、多喝溫開水、早點睡飽覺喔！</p>
+
+        <div class="finale-stats">
+          <div class="finale-stat-box">
+            <strong id="finale-stars">0 顆</strong>
+            <span>全班防禦星</span>
+          </div>
+          <div class="finale-stat-box">
+            <strong id="finale-crates">0 / 4 箱</strong>
+            <span>戰備補給箱</span>
+          </div>
+          <div class="finale-stat-box">
+            <strong id="finale-vitc">100%</strong>
+            <span>維 C 防爆護盾</span>
+          </div>
+        </div>
+
+        <div id="finale-team-podium" class="hidden" style="background: #fff; border-radius: 16px; padding: 14px; margin: 12px 0; border: 2px solid #cbd5e1;">
+          <h4 style="margin: 0 0 8px; color: var(--navy); font-size: 18px;">🏆 班級小隊積分榮譽榜</h4>
+          <div id="finale-team-list" style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;"></div>
+        </div>
+
+        <div class="stage-footer-bar no-print">
+          <button class="btn-primary" id="btn-finale-handbook" type="button">📘 開啟跨頁 16 機密補給手冊</button>
+          <button class="btn-secondary" id="btn-finale-report" type="button">📊 查看學習評量報告</button>
+          <button class="btn-secondary" id="btn-print-medal" type="button">🖨️ 列印紀念勳章</button>
+          <button class="btn-secondary" id="btn-replay-all" type="button">🔄 全班再玩一次</button>
+          <button class="btn-secondary" id="btn-finale-home" type="button">🏠 回到繪本封面</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 第一幕顯微鏡問答視窗 ==================== -->
+  <div class="modal-backdrop hidden" id="stage1-modal" role="dialog" aria-modal="true" aria-labelledby="modal-q-text">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div class="loupe-preview" id="modal-loupe" title="顯微鏡局部放大"></div>
+        <div style="flex: 1;">
+          <div class="speaker-tts-row">
+            <span class="stage-badge" id="modal-hotspot-tag">偵測點 1</span>
+            <button class="tts-btn" id="btn-tts-stage1" type="button" title="離線語音朗讀題目">🗣️ 朗讀</button>
+          </div>
+          <p class="modal-question" id="modal-q-text"></p>
+        </div>
+        <button class="close-drawer-btn" id="btn-close-modal" type="button" aria-label="關閉">✕</button>
+      </div>
+      <div class="quiz-options" id="modal-options"></div>
+      <div class="feedback-banner hidden" id="modal-feedback" aria-live="polite"></div>
+      <div style="display: flex; justify-content: flex-end; margin-top: 12px;">
+        <button class="btn-success hidden" id="btn-modal-done" type="button">✨ 太棒了！繼續探索 ➔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 跨頁 16｜部隊機密檔案：大老闆的日常補給手冊 ==================== -->
+  <div class="modal-backdrop hidden" id="handbook-modal" role="dialog" aria-modal="true" aria-labelledby="handbook-modal-title">
+    <div class="modal-card modal-wide handbook-card">
+      <div class="modal-header-bar no-print">
+        <h3 id="handbook-modal-title">📘 跨頁 16｜部隊機密檔案：大老闆的日常補給手冊</h3>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <button class="tts-btn" id="btn-tts-handbook" type="button" title="離線語音朗讀手冊重點">🗣️ 朗讀重點</button>
+          <button class="btn-secondary" id="btn-print-handbook" type="button" style="min-height: 38px; padding: 6px 14px; font-size: 14px;">🖨️ 列印手冊</button>
+          <button class="close-drawer-btn" id="btn-close-handbook" type="button" aria-label="關閉機密手冊">✕</button>
+        </div>
+      </div>
+      <div id="handbook-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 產品說明・108 課綱・資安聲明視窗 ==================== -->
+  <div class="modal-backdrop hidden" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header-bar">
+        <h3 id="info-modal-title">ℹ️ 產品說明・108 課綱對應與資安聲明</h3>
+        <button class="close-drawer-btn" id="btn-close-info" type="button" aria-label="關閉產品說明視窗">✕</button>
+      </div>
+      <div class="info-tabs" role="tablist" aria-label="產品資訊分類">
+        <button class="info-tab-btn active" id="tab-guide" data-info-tab="guide" type="button" role="tab" aria-selected="true">📘 使用說明與快速鍵</button>
+        <button class="info-tab-btn" id="tab-curriculum" data-info-tab="curriculum" type="button" role="tab" aria-selected="false">📚 108 課綱學習對應</button>
+        <button class="info-tab-btn" id="tab-security" data-info-tab="security" type="button" role="tab" aria-selected="false">🛡️ 資安・無 AI・隱私聲明</button>
+      </div>
+      <div id="info-tab-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 匿名學習歷程與評量報告視窗 ==================== -->
+  <div class="modal-backdrop hidden" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header-bar">
+        <h3 id="report-modal-title">📊 本節課堂學習歷程與形成性評量報告</h3>
+        <button class="close-drawer-btn" id="btn-close-report" type="button" aria-label="關閉學習報告視窗">✕</button>
+      </div>
+      <div class="report-privacy-note">
+        🔒 隱私保護聲明：本報告僅於本機瀏覽器記憶體匿名統計答題與互動情形，絕不蒐集、儲存或上傳學生姓名、帳號或錄音檔。
+      </div>
+      <div id="report-body"></div>
+      <div class="stage-footer-bar no-print" style="margin-top: 12px;">
+        <button class="btn-primary" id="btn-export-csv" type="button" style="min-height: 48px; font-size: 16px; padding: 10px 20px;">📥 匯出 CSV（Excel 相容）</button>
+        <button class="btn-secondary" id="btn-export-xapi" type="button" style="min-height: 48px; font-size: 16px; padding: 10px 20px;">📦 匯出 JSON（xAPI 紀錄）</button>
+        <button class="btn-secondary" id="btn-print-report" type="button" style="min-height: 48px; font-size: 16px; padding: 10px 20px;">🖨️ 列印報告摘要</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 班級小隊加分板抽屜 ==================== -->
+  <aside class="drawer-panel hidden" id="team-drawer" aria-label="班級小隊加分板">
+    <div class="drawer-header">
+      <h3>🏆 班級小隊加分板</h3>
+      <button class="close-drawer-btn" id="btn-close-teams" type="button">✕</button>
+    </div>
+    <p style="margin: 0 0 10px; font-size: 13px; color: var(--muted); font-weight: 700;">適合輪流上台或搶答時加分鼓勵，可點隊名直接修改：</p>
+    <div id="team-list-container"></div>
+    <div style="display: flex; gap: 8px; margin-top: 10px;">
+      <button class="teacher-action-btn" id="btn-add-team" type="button" style="flex: 1;">➕ 新增小隊</button>
+      <button class="teacher-action-btn" id="btn-reset-teams" type="button" style="flex: 1;">↺ 分數歸零</button>
+    </div>
+  </aside>
+
+  <!-- ==================== 老師隱藏引導小抄抽屜 ==================== -->
+  <aside class="drawer-panel hidden" id="teacher-drawer" aria-label="老師課堂引導小抄">
+    <div class="drawer-header">
+      <h3>📖 老師隱藏引導小抄</h3>
+      <button class="close-drawer-btn" id="btn-close-teacher" type="button">✕</button>
+    </div>
+    <div id="teacher-guide-body"></div>
+    <div class="teacher-section" style="border-left-color: var(--cyan-strong);">
+      <h4>🎛️ 課堂快速控場工具</h4>
+      <div class="teacher-actions-grid">
+        <button class="teacher-action-btn" id="btn-teacher-replay" type="button">🔄 重玩目前單元</button>
+        <button class="teacher-action-btn" id="btn-teacher-skip" type="button">⏭️ 跳到下一幕</button>
+        <button class="teacher-action-btn" id="btn-teacher-toggle-vitc" type="button">🧪 切換維C護盾（滿/空）</button>
+        <button class="teacher-action-btn" id="btn-teacher-reveal-s1" type="button">👁️ 跨頁 2：全部揭曉</button>
+        <button class="teacher-action-btn" id="btn-teacher-reset-all" type="button" style="grid-column: 1 / -1;">🗑️ 重設整場進度</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="data/chapters.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
